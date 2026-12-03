@@ -33,8 +33,9 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/css/custom_log.css?v=a64801f4" />
-    <link rel="stylesheet" type="text/css" href="../_static/css/custom_log.css?v=a64801f4" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom_log.css?v=3b484c19" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom_log.css?v=3b484c19" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/voxt_anim.css?v=cf61687c" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -42,7 +43,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=3476fdda"></script>
+    <script src="../_static/documentation_options.js?v=7f7c277e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,17 +52,19 @@
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'cookbook/minicpm_o';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/sidebar_company_toggle.js?v=4014cbb0"></script>
     <script src="../_static/js/qwen3_omni_server_generator.js?v=d7738e8a"></script>
     <script src="../_static/js/ming_omni_server_generator.js?v=7979a72f"></script>
+    <script src="../_static/js/voxt_anim.js?v=29b2ca9c"></script>
     <link rel="icon" href="../_static/logo.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Ming-Omni" href="ming_omni.html" />
-    <link rel="prev" title="Qwen3-Omni" href="qwen3_omni.html" />
+    <link rel="next" title="Boson AI" href="companies/boson_ai.html" />
+    <link rel="prev" title="OpenBMB" href="companies/openbmb.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.7" />
-    <meta name="docbuild:last-update" content="Oct 07, 2026"/>
+  <meta name="docsearch:version" content="0.2.0" />
+    <meta name="docbuild:last-update" content="Dec 03, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -206,58 +209,154 @@
     <div class="bd-toc-item navbar-nav active">
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Get Started</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../get_started/installation.html">🚀 Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../get_started/installation_npu.html">🚀 Installation — Ascend NPU</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../get_started/installation_xpu.html">🚀 Installation — Intel XPU</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../get_started/installation_cpu.html">🚀 Installation — Intel CPU</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../get_started/installation_musa.html">🚀 Installation — MUSA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Welcome to SGLang-Omni</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Voxt</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../get_started/voxt.html">Quickstart</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../get_started/voxt-tutorials/en/index.html">Voxt tutorials</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../get_started/voxt-tutorials/en/start.html">Install Voxt and download a speech model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get_started/voxt-tutorials/en/byok.html">Set up Voxt with your own API key (BYOK)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get_started/voxt-tutorials/en/translate.html">Translate with Voxt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get_started/voxt-tutorials/en/transcribe.html">Transcribe what you say with Voxt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get_started/voxt-tutorials/en/rewrite.html">Rewrite text with Voxt</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../get_started/voxt-tutorials/index.html">Voxt 上手教程</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../get_started/voxt-tutorials/start.html">安装 Voxt 和下载语音识别模型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get_started/voxt-tutorials/byok.html">用自己的 API Key 配置 Voxt（BYOK）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get_started/voxt-tutorials/translate.html">用 Voxt 翻译</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get_started/voxt-tutorials/transcribe.html">用 Voxt 把说的话转录成文字</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get_started/voxt-tutorials/rewrite.html">用 Voxt 改写文字（转写）</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Platforms</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../other_platforms/installation_apple_silicon.html">Apple Silicon</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other_platforms/installation_npu.html">Ascend NPU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other_platforms/installation_xpu.html">Intel XPU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other_platforms/installation_cpu.html">Intel CPU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other_platforms/installation_musa.html">Moore Threads MUSA</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Cookbook</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="higgs_tts.html">Higgs TTS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="voxtral_tts.html">Voxtral TTS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="fishaudio_s2_pro.html">Fish Audio S2-Pro</a></li>
-<li class="toctree-l1"><a class="reference internal" href="qwen3_tts.html">Qwen3 TTS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ming_tts.html">Ming-Omni-TTS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="moss_tts.html">MOSS-TTS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="moss_tts_local.html">MOSS-TTS-Local</a></li>
-<li class="toctree-l1"><a class="reference internal" href="dots_tts.html">dots.tts</a></li>
-<li class="toctree-l1"><a class="reference internal" href="minimax_music3.html">MiniMax Music 3</a></li>
-<li class="toctree-l1"><a class="reference internal" href="zonos2.html">ZONOS2</a></li>
-<li class="toctree-l1"><a class="reference internal" href="qwen3_asr.html">Qwen3-ASR</a></li>
-<li class="toctree-l1"><a class="reference internal" href="fun_asr.html">Fun-ASR-Nano</a></li>
-<li class="toctree-l1"><a class="reference internal" href="arkasr.html">ARK-ASR-3B</a></li>
-<li class="toctree-l1"><a class="reference internal" href="nemotron3_5_asr.html">Nemotron 3.5 ASR</a></li>
-<li class="toctree-l1"><a class="reference internal" href="moss_transcribe_diarize.html">MOSS-Transcribe-Diarize</a></li>
-<li class="toctree-l1"><a class="reference internal" href="whisper_asr.html">Whisper ASR</a></li>
-<li class="toctree-l1"><a class="reference internal" href="qwen3_omni.html">Qwen3-Omni</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">MiniCPM-o</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ming_omni.html">Ming-Omni</a></li>
-<li class="toctree-l1"><a class="reference internal" href="nemotron_voicechat.html">NemotronLabs VoiceChat</a></li>
-<li class="toctree-l1"><a class="reference internal" href="personaplex.html">PersonaPlex</a></li>
-<li class="toctree-l1"><a class="reference internal" href="llada2_uni.html">LLaDA2.0-Uni</a></li>
-<li class="toctree-l1"><a class="reference internal" href="fun_cosyvoice3.html">Fun-CosyVoice3</a></li>
-<li class="toctree-l1"><a class="reference internal" href="auk.html">AuK</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/qwen.html">Qwen</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="qwen3_tts.html">Qwen3-TTS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qwen3_omni.html">Qwen3-Omni</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qwen3_asr.html">Qwen3-ASR</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/openmoss.html">OpenMOSS</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="moss_tts.html">MOSS-TTS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="moss_tts_local.html">MOSS-TTS-Local</a></li>
+<li class="toctree-l2"><a class="reference internal" href="moss_transcribe_diarize.html">MOSS-Transcribe-Diarize</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/openai.html">OpenAI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="whisper_asr.html">Whisper ASR</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/nvidia.html">NVIDIA</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="nemotron3_5_asr.html">Nemotron 3.5 ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nemotron_transcribe.html">Nemotron Transcribe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nemotron_voicechat.html">NemotronLabs VoiceChat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="personaplex.html">PersonaPlex</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cosmos3_nano.html">Cosmos3 Nano serving</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nemotron_diarization.html">Nemotron 3 Diarization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/fish_audio.html">Fish Audio</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="fishaudio_s2_pro.html">Fish Audio S2-Pro</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fishaudio_drama3.html">Fish Audio Drama 3</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/fun_audio_llm.html">FunAudioLLM</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="fun_cosyvoice3.html">Fun-CosyVoice3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fun_asr.html">Fun-ASR-Nano</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="companies/openbmb.html">OpenBMB</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">MiniCPM-o</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/boson_ai.html">Boson AI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="higgs_tts.html">Higgs TTS</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/minimax.html">MiniMax</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="minimax_music3.html">MiniMax Music 3</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/map.html">M·A·P</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="yue2.html">YuE2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/inclusionai.html">InclusionAI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ming_omni.html">Ming-Omni</a></li>
+<li class="toctree-l2"><a class="reference internal" href="llada2_uni.html">LLaDA2.0-Uni</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ming_tts.html">Ming-Omni-TTS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ming3_asr.html">Ming-3.0-asr-tiny</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ming3_audio.html">Ming-3.0-audio-flash</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ming3_tts.html">Ming-3.0-TTS</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/tencent.html">Tencent</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="auk.html">AuK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hy_simulmt.html">Hy-SimulMT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="musetalk.html">MuseTalk</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/zyphra.html">Zyphra</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="zonos2.html">Zonos2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zonos3.html">Zonos3</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/autoark_ai.html">AutoArk AI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="arkasr.html">ARK-ASR-3B</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/mistral_ai.html">Mistral AI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="voxtral_tts.html">Voxtral TTS</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/dots_studio.html">Dots Studio</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="dots_tts.html">dots.tts</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="companies/fireredteam.html">FireRedTeam</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="firered_tts3.html">FireRedTTS3</a></li>
+</ul>
+</details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">General Usage</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../basic_usage/qwen3_omni.html">Omni Model Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basic_usage/native_chat_stage.html">Native Chat Stage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../basic_usage/audio_translations.html">Audio Translations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../basic_usage/tts.html">TTS Model Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basic_usage/asr.html">ASR Model Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basic_usage/omni.html">Omni Model Usage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../basic_usage/process_topology.html">Process Topology, Replicas, and GPU Sharing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../basic_usage/tts_process_topology.html">TTS Process Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../basic_usage/process_topology_migration.html">Process Topology Migration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../basic_usage/omni_router.html">SGLang-Omni Rust Router</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basic_usage/omni_router.html">SGLang-Omni Router</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../basic_usage/mps_dp.html">Same-GPU Data Parallelism with CUDA MPS</a></li>
-</ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Benchmarks</span></p>
-<ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../benchmarks/relay.html">Benchmark Relay</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../benchmarks/qwen3_tts_leading_silence.html">Qwen3-TTS Base: Leading Silence in X-Vector Voice Cloning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basic_usage/native_media_routes.html">Native Media Routes</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Developer Reference</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/main.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/contribution_guide.html">Contribution Guide</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developer_reference/mlx/index.html">Native MLX</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer_reference/mlx/long_audio.html">ASR long-recording measurements</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/apiserver_design.html">API Server Design</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/pipeline.html">Pipeline Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/config.html">Config</a></li>
@@ -266,7 +365,14 @@
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/reference_encode_service.html">Reference Encode Service</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/profiler.html">Request-level profiler</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/qwen3_asr_concurrency_profile.html">Qwen3-ASR High-Concurrency Benchmark and Bottleneck Profile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/qwen3_asr_dflash_benchmarks.html">Qwen3-ASR DFlash Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/full_duplex_guide.html">Full-Duplex Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/tts_bench.html">TTS benchmark runbook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/tts_model_integration.html">TTS Model Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/asr_bench.html">ASR benchmark runbook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/omni_offline_bench.html">MiniCPM-o offline benchmark runbook</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/rl_admin_control.html">RL Admin Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/ci_labels.html">CI Workflows and Labels</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/bump_version.html">Bumping the SGLang Pin</a></li>
 </ul>
 
@@ -501,15 +607,21 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chat-with-a-cloned-voice">Chat with a cloned voice</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#full-duplex-conversation">Full-duplex conversation</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#voice">Voice</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sampling">Sampling</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#camera-frames">Camera frames</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#server-limits">Server limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">Quick start</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installation-requirements">Installation requirements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#start-the-server-and-check-readiness">Start the server and check readiness</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#send-a-chat-request">Send a chat request</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#text-to-speech">Text to speech</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#full-duplex">Full duplex</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#realtime-venus-checkpoints">Realtime-Venus checkpoints</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#speculative-decoding">Speculative decoding</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#talker-speculative-decoding">Talker speculative decoding</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#known-limitations">Known limitations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next-steps">Next steps</a></li>
 </ul>
             </nav>
         </div>
@@ -523,7 +635,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="minicpm-o">
 <h1>MiniCPM-o<a class="headerlink" href="#minicpm-o" title="Link to this heading">#</a></h1>
-<p><a class="reference external" href="https://huggingface.co/openbmb/MiniCPM-o-4_5">MiniCPM-o 4.5</a> understands text, images, audio and video, and answers in text and speech. SGLang-Omni serves it in two ways:</p>
+<p><a class="reference external" href="https://huggingface.co/openbmb/MiniCPM-o-4_5">MiniCPM-o 4.5</a> accepts text, images, audio, and video, and can respond with text or speech. It also supports live full-duplex conversations:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Mode</p></th>
@@ -536,320 +648,119 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">/v1/chat/completions</span></code></p></td>
 <td><p>One request, one reply, in text or speech</p></td>
 </tr>
-<tr class="row-odd"><td><p>Full duplex</p></td>
+<tr class="row-odd"><td><p>Text to speech</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/v1/audio/speech</span></code></p></td>
+<td><p>Generate speech from text</p></td>
+</tr>
+<tr class="row-even"><td><p>Full duplex</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/v1/realtime</span></code> (WebSocket)</p></td>
 <td><p>A live voice or video call where the model listens and speaks at the same time</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<section id="prerequisites">
-<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">#</a></h2>
-<p>Follow <a class="reference internal" href="../get_started/installation.html"><span class="std std-doc">Installation</span></a>, then run from the repository root.</p>
-<p>Chat with speech output:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>sglang_omni.cli<span class="w"> </span>serve<span class="w"> </span>--model-path<span class="w"> </span>openbmb/MiniCPM-o-4_5<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
-</pre></div>
-</div>
-<p>Chat with text output only:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>sglang_omni.cli<span class="w"> </span>serve<span class="w"> </span>--model-path<span class="w"> </span>openbmb/MiniCPM-o-4_5<span class="w"> </span>--text-only<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
-</pre></div>
-</div>
-<p>Full duplex:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hf<span class="w"> </span>download<span class="w"> </span>openbmb/MiniCPM-o-4_5<span class="w"> </span>--local-dir<span class="w"> </span>models/MiniCPM-o-4_5
-
-python<span class="w"> </span>-m<span class="w"> </span>sglang_omni.cli<span class="w"> </span>serve<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--config<span class="w"> </span>examples/full_duplex/minicpmo.yaml<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--model-path<span class="w"> </span>models/MiniCPM-o-4_5<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--enable-realtime<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
-</pre></div>
-</div>
-<p>The full-duplex server is ready when this returns JSON containing <code class="docutils literal notranslate"><span class="pre">&quot;native_full_duplex&quot;:true</span></code>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>--fail<span class="w"> </span>http://localhost:8000/v1/realtime/capabilities
-</pre></div>
-</div>
-<p>Full duplex has been tested on one H200. For a browser page with microphone and camera, see <span class="xref myst">playground/realtime</span>.</p>
+<section id="quick-start">
+<h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
+<section id="installation-requirements">
+<h3>Installation requirements<a class="headerlink" href="#installation-requirements" title="Link to this heading">#</a></h3>
+<p>Follow <a class="reference internal" href="../get_started/installation.html"><span class="std std-doc">Installation</span></a> and install the <code class="docutils literal notranslate"><span class="pre">minicpm-o</span></code> extra before starting the default speech-enabled server (for a source install, run <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--prerelease=allow</span> <span class="pre">-e</span> <span class="pre">'.[minicpm-o]'</span></code>), with the host’s FFmpeg libraries available. Then run the commands on this page from the repository root. For Intel GPUs, follow the <a class="reference internal" href="../other_platforms/installation_xpu.html#minicpm-o-4-5-omni-chat-and-speech-single-xpu"><span class="std std-ref">MiniCPM-o XPU recipe</span></a>. For Ascend NPU, see <a class="reference internal" href="../other_platforms/installation_npu.html#minicpm-o"><span class="std std-ref">Installation — NPU</span></a> for the launch command, configuration, and validated versions.</p>
 </section>
-<section id="chat-with-a-cloned-voice">
-<h2>Chat with a cloned voice<a class="headerlink" href="#chat-with-a-cloned-voice" title="Link to this heading">#</a></h2>
-<p>Pass a reference recording in <code class="docutils literal notranslate"><span class="pre">audio.ref_audio</span></code> and the reply is spoken in that voice:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAI</span>
-
-<span class="n">client</span> <span class="o">=</span> <span class="n">OpenAI</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s2">"http://localhost:8000/v1"</span><span class="p">,</span> <span class="n">api_key</span><span class="o">=</span><span class="s2">"unused"</span><span class="p">)</span>
-<span class="n">reference</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"reference.wav"</span><span class="p">)</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">())</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"ascii"</span><span class="p">)</span>
-<span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">completions</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">"MiniCPM-o-4_5"</span><span class="p">,</span>
-    <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="s2">"Please say hello."</span><span class="p">}],</span>
-    <span class="n">modalities</span><span class="o">=</span><span class="p">[</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"audio"</span><span class="p">],</span>
-    <span class="n">audio</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">"format"</span><span class="p">:</span> <span class="s2">"wav"</span><span class="p">,</span>
-        <span class="s2">"ref_audio"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"data:audio/wav;base64,</span><span class="si">{</span><span class="n">reference</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-    <span class="p">},</span>
-<span class="p">)</span>
+<section id="start-the-server-and-check-readiness">
+<h3>Start the server and check readiness<a class="headerlink" href="#start-the-server-and-check-readiness" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span>--model-path<span class="w"> </span>openbmb/MiniCPM-o-4_5<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
 </pre></div>
 </div>
-<p>The reference must be sent as a base64 audio data URI; paths and HTTP URLs are not fetched. Without a reference, the model speaks in the checkpoint’s default voice. Audio inside <code class="docutils literal notranslate"><span class="pre">messages</span></code> is something for the model to listen to and does not change its voice.</p>
+<p>This serves chat with speech output. Add <code class="docutils literal notranslate"><span class="pre">--text-only</span></code> to serve text output only.</p>
+<p>In another terminal, check readiness:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-fS<span class="w"> </span>http://localhost:8000/health
+</pre></div>
+</div>
+<p>The server is ready when this returns HTTP 200 with <code class="docutils literal notranslate"><span class="pre">&quot;status&quot;:</span> <span class="pre">&quot;healthy&quot;</span></code>. During startup, the endpoint may return HTTP 503 or refuse the connection.</p>
 </section>
-<section id="full-duplex-conversation">
-<h2>Full-duplex conversation<a class="headerlink" href="#full-duplex-conversation" title="Link to this heading">#</a></h2>
-<p>Open a WebSocket to <code class="docutils literal notranslate"><span class="pre">/v1/realtime</span></code>, send microphone audio as it is captured, and play the audio that comes back. The model works in units of one second: after each second of audio it decides whether to keep listening or to speak, and a spoken unit carries up to one second of reply.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p></p></th>
-<th class="head"><p>Format</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Input audio</p></td>
-<td><p>mono PCM16, 16 kHz, base64 in <code class="docutils literal notranslate"><span class="pre">input_audio_buffer.append</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Output audio</p></td>
-<td><p>mono PCM16, 24 kHz, base64 in <code class="docutils literal notranslate"><span class="pre">response.output_audio.delta</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Output text</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">response.output_audio_transcript.delta</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>A session goes through these steps:</p>
-<ol class="arabic simple">
-<li><p>The server sends <code class="docutils literal notranslate"><span class="pre">session.created</span></code>.</p></li>
-<li><p>Send <code class="docutils literal notranslate"><span class="pre">session.update</span></code> with the prompt and any settings from the sections below. The server answers <code class="docutils literal notranslate"><span class="pre">session.updated</span></code>.</p></li>
-<li><p>Send audio with <code class="docutils literal notranslate"><span class="pre">input_audio_buffer.append</span></code> at the pace it is captured. Replies arrive while you send.</p></li>
-<li><p>Send <code class="docutils literal notranslate"><span class="pre">sglang.input_audio.end</span></code> when there is no more audio, and wait for <code class="docutils literal notranslate"><span class="pre">sglang.input_audio.drained</span></code>.</p></li>
-<li><p>Send <code class="docutils literal notranslate"><span class="pre">session.close</span></code>.</p></li>
-</ol>
-<p>This client plays a 16 kHz mono WAV file to the model and saves what it says:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">wave</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">websockets</span>
-
-<span class="n">PACKET_SAMPLES</span> <span class="o">=</span> <span class="mi">1280</span>  <span class="c1"># 80 ms at 16 kHz</span>
-
-
-<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">with</span> <span class="n">wave</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"question.wav"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">source</span><span class="p">:</span>
-        <span class="n">pcm</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">readframes</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">getnframes</span><span class="p">())</span>
-    <span class="n">pcm</span> <span class="o">+=</span> <span class="sa">b</span><span class="s2">"</span><span class="se">\x00\x00</span><span class="s2">"</span> <span class="o">*</span> <span class="mi">16000</span> <span class="o">*</span> <span class="mi">5</span>  <span class="c1"># five seconds of silence so the model can answer</span>
-    <span class="n">reply</span> <span class="o">=</span> <span class="nb">bytearray</span><span class="p">()</span>
-    <span class="k">async</span> <span class="k">with</span> <span class="n">websockets</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
-        <span class="s2">"ws://localhost:8000/v1/realtime"</span><span class="p">,</span> <span class="n">max_size</span><span class="o">=</span><span class="mi">16</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>
-    <span class="p">)</span> <span class="k">as</span> <span class="n">websocket</span><span class="p">:</span>
-        <span class="k">async</span> <span class="k">for</span> <span class="n">message</span> <span class="ow">in</span> <span class="n">websocket</span><span class="p">:</span>
-            <span class="n">event</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">event</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"session.created"</span><span class="p">:</span>
-                <span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">send</span><span class="p">(</span>
-                    <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span>
-                        <span class="p">{</span>
-                            <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"session.update"</span><span class="p">,</span>
-                            <span class="s2">"event_id"</span><span class="p">:</span> <span class="s2">"config"</span><span class="p">,</span>
-                            <span class="s2">"session"</span><span class="p">:</span> <span class="p">{</span>
-                                <span class="s2">"instructions"</span><span class="p">:</span> <span class="s2">"You are a helpful voice assistant."</span><span class="p">,</span>
-                                <span class="s2">"output_modalities"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"audio"</span><span class="p">],</span>
-                            <span class="p">},</span>
-                        <span class="p">}</span>
-                    <span class="p">)</span>
-                <span class="p">)</span>
-            <span class="k">elif</span> <span class="n">event</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"session.updated"</span><span class="p">:</span>
-                <span class="n">packet_bytes</span> <span class="o">=</span> <span class="n">PACKET_SAMPLES</span> <span class="o">*</span> <span class="mi">2</span>
-                <span class="k">for</span> <span class="n">sequence</span><span class="p">,</span> <span class="n">offset</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pcm</span><span class="p">),</span> <span class="n">packet_bytes</span><span class="p">)):</span>
-                    <span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">send</span><span class="p">(</span>
-                        <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span>
-                            <span class="p">{</span>
-                                <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"input_audio_buffer.append"</span><span class="p">,</span>
-                                <span class="s2">"event_id"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"audio-</span><span class="si">{</span><span class="n">sequence</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-                                <span class="s2">"audio"</span><span class="p">:</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span>
-                                    <span class="n">pcm</span><span class="p">[</span><span class="n">offset</span> <span class="p">:</span> <span class="n">offset</span> <span class="o">+</span> <span class="n">packet_bytes</span><span class="p">]</span>
-                                <span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(),</span>
-                                <span class="s2">"sglang"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"seq"</span><span class="p">:</span> <span class="n">sequence</span><span class="p">},</span>
-                            <span class="p">}</span>
-                        <span class="p">)</span>
-                    <span class="p">)</span>
-                    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">PACKET_SAMPLES</span> <span class="o">/</span> <span class="mi">16000</span><span class="p">)</span>
-                <span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">send</span><span class="p">(</span>
-                    <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"sglang.input_audio.end"</span><span class="p">,</span> <span class="s2">"event_id"</span><span class="p">:</span> <span class="s2">"end"</span><span class="p">})</span>
-                <span class="p">)</span>
-            <span class="k">elif</span> <span class="n">event</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"response.output_audio_transcript.delta"</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="n">event</span><span class="p">[</span><span class="s2">"delta"</span><span class="p">],</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-            <span class="k">elif</span> <span class="n">event</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"response.output_audio.delta"</span><span class="p">:</span>
-                <span class="n">reply</span> <span class="o">+=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">event</span><span class="p">[</span><span class="s2">"delta"</span><span class="p">])</span>
-            <span class="k">elif</span> <span class="n">event</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"sglang.input_audio.drained"</span><span class="p">:</span>
-                <span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">send</span><span class="p">(</span>
-                    <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"session.close"</span><span class="p">,</span> <span class="s2">"event_id"</span><span class="p">:</span> <span class="s2">"close"</span><span class="p">})</span>
-                <span class="p">)</span>
-            <span class="k">elif</span> <span class="n">event</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"session.closed"</span><span class="p">:</span>
-                <span class="k">break</span>
-            <span class="k">elif</span> <span class="n">event</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"error"</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">event</span><span class="p">[</span><span class="s2">"error"</span><span class="p">])</span>
-    <span class="k">with</span> <span class="n">wave</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"reply.wav"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">output</span><span class="p">:</span>
-        <span class="n">output</span><span class="o">.</span><span class="n">setparams</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">24000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"NONE"</span><span class="p">,</span> <span class="s2">"not compressed"</span><span class="p">))</span>
-        <span class="n">output</span><span class="o">.</span><span class="n">writeframes</span><span class="p">(</span><span class="nb">bytes</span><span class="p">(</span><span class="n">reply</span><span class="p">))</span>
-
-
-<span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+<section id="send-a-chat-request">
+<h3>Send a chat request<a class="headerlink" href="#send-a-chat-request" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-fS<span class="w"> </span>http://localhost:8000/v1/chat/completions<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">    "messages": [{"role": "user", "content": "Please say hello."}],</span>
+<span class="s1">    "modalities": ["text"]</span>
+<span class="s1">  }'</span>
 </pre></div>
 </div>
-<p>All settings below go in <code class="docutils literal notranslate"><span class="pre">session.update</span></code> before the first audio packet and stay fixed for the session. Start a new session to change them.</p>
-<section id="voice">
-<h3>Voice<a class="headerlink" href="#voice" title="Link to this heading">#</a></h3>
-<p>Send a reference recording to choose the voice for one session:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">reference</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"reference.wav"</span><span class="p">)</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">())</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"ascii"</span><span class="p">)</span>
-<span class="n">update</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"session.update"</span><span class="p">,</span>
-    <span class="s2">"event_id"</span><span class="p">:</span> <span class="s2">"voice"</span><span class="p">,</span>
-    <span class="s2">"session"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"sglang"</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">"reference_audio"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"media_type"</span><span class="p">:</span> <span class="s2">"audio/wav"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">:</span> <span class="n">reference</span><span class="p">}</span>
-        <span class="p">}</span>
-    <span class="p">},</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p>The reference must be a PCM16 WAV file, mono or stereo, 8 to 48 kHz, at most 30 seconds and 1 MiB. Without one, the session uses the server’s <code class="docutils literal notranslate"><span class="pre">reference_audio</span></code> from the config file, or the checkpoint’s default voice. An optional <code class="docutils literal notranslate"><span class="pre">tts_reference_audio</span></code> with the same structure changes only the output voice.</p>
-</section>
-<section id="sampling">
-<h3>Sampling<a class="headerlink" href="#sampling" title="Link to this heading">#</a></h3>
+<p>The answer is in <code class="docutils literal notranslate"><span class="pre">choices[0].message.content</span></code>.</p>
+<p>For a spoken reply, set <code class="docutils literal notranslate"><span class="pre">modalities</span></code> and <code class="docutils literal notranslate"><span class="pre">audio</span></code> in the same request:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"session.update"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"event_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sampling"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"session"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"sglang"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"sampling"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"temperature"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.7</span><span class="p">,</span><span class="w"> </span><span class="nt">"top_p"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.8</span><span class="p">}}}</span>
+<span class="w">  </span><span class="nt">"messages"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user"</span><span class="p">,</span><span class="w"> </span><span class="nt">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Please say hello."</span><span class="p">}],</span>
+<span class="w">  </span><span class="nt">"modalities"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"text"</span><span class="p">,</span><span class="w"> </span><span class="s2">"audio"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"audio"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wav"</span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Range</p></th>
-<th class="head"><p>Effect</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">greedy</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
-<td><p></p></td>
-<td><p>Always pick the most likely token</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
-<td><p>0.7</p></td>
-<td><p>0 to 2</p></td>
-<td><p>Randomness of the reply text; 0 picks the most likely token</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">top_k</span></code></p></td>
-<td><p>20</p></td>
-<td><p>-1 or more</p></td>
-<td><p>Sample from the k most likely tokens; -1 or 0 turns it off</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">top_p</span></code></p></td>
-<td><p>0.8</p></td>
-<td><p>above 0, up to 1</p></td>
-<td><p>Nucleus sampling</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repetition_penalty</span></code></p></td>
-<td><p>1.05</p></td>
-<td><p>1 or more</p></td>
-<td><p>Discourage repeated text</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">repetition_window_size</span></code></p></td>
-<td><p>512</p></td>
-<td><p>1 or more</p></td>
-<td><p>How many recent tokens the penalty looks at</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">listen_prob_scale</span></code></p></td>
-<td><p>1.0</p></td>
-<td><p>0 or more</p></td>
-<td><p>Above 1 makes the model listen more and speak less</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">force_listen_count</span></code></p></td>
-<td><p>3</p></td>
-<td><p>0 or more</p></td>
-<td><p>Units (3 = the first 3 s) in which the model only listens at the start of a session</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_new_tokens_per_unit</span></code></p></td>
-<td><p>20</p></td>
-<td><p>1 or more</p></td>
-<td><p>Most text tokens produced in one unit (1 s)</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">talker_temperature</span></code></p></td>
-<td><p>0.8</p></td>
-<td><p>0 to 2</p></td>
-<td><p>Randomness of the voice</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">talker_repetition_penalty</span></code></p></td>
-<td><p>1.05</p></td>
-<td><p>1 or more</p></td>
-<td><p>Discourage repeated sounds in the voice</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Fields you leave out keep the server defaults, which come from the <code class="docutils literal notranslate"><span class="pre">sampling</span></code> section of <code class="docutils literal notranslate"><span class="pre">examples/full_duplex/minicpmo.yaml</span></code>. Unknown fields are rejected.</p>
+<p>The reply contains base64-encoded WAV audio in <code class="docutils literal notranslate"><span class="pre">message.audio.data</span></code> and a transcript in <code class="docutils literal notranslate"><span class="pre">message.audio.transcript</span></code>. To clone a voice, add <code class="docutils literal notranslate"><span class="pre">audio.ref_audio</span></code> as a base64 audio data URI, using a clip such as <code class="docutils literal notranslate"><span class="pre">docs/_static/audio/male-voice.wav</span></code>.</p>
+<p>For video input, use inline <code class="docutils literal notranslate"><span class="pre">video_url</span></code> content parts or the top-level <code class="docutils literal notranslate"><span class="pre">videos</span></code> field. To include the video’s audio, set <code class="docutils literal notranslate"><span class="pre">use_audio</span></code> (inline) or <code class="docutils literal notranslate"><span class="pre">use_audio_in_video</span></code> (top-level). See <a class="reference internal" href="../basic_usage/omni.html#video-and-audio-input"><span class="std std-ref">Video and Audio Input</span></a> for an example and <code class="docutils literal notranslate"><span class="pre">video_max_frames</span></code> for frame limits.</p>
 </section>
-<section id="camera-frames">
-<h3>Camera frames<a class="headerlink" href="#camera-frames" title="Link to this heading">#</a></h3>
-<p>Send JPEG or PNG frames while audio is flowing, and the model sees them together with the audio of the same unit:</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sglang.input_image.append"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"event_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"frame-1"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"image"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;base64 JPEG or PNG&gt;"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"sglang"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"t_ms"</span><span class="p">:</span><span class="w"> </span><span class="mi">1500</span><span class="p">}</span>
-<span class="p">}</span>
+</section>
+<section id="text-to-speech">
+<h2>Text to speech<a class="headerlink" href="#text-to-speech" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">/v1/audio/speech</span></code> to generate speech from text. In the shared <a class="reference internal" href="../basic_usage/tts.html#use-curl"><span class="std std-ref">cURL example</span></a>, omit the Qwen3-TTS-specific <code class="docutils literal notranslate"><span class="pre">model</span></code> and <code class="docutils literal notranslate"><span class="pre">voice</span></code> fields; MiniCPM-o uses the served model and default voice. Set <code class="docutils literal notranslate"><span class="pre">language</span></code> to <code class="docutils literal notranslate"><span class="pre">Chinese</span></code> for Chinese text, or provide a base64 audio data URI as <code class="docutils literal notranslate"><span class="pre">ref_audio</span></code> for voice cloning. Output is non-streaming, and sampling fields such as <code class="docutils literal notranslate"><span class="pre">temperature</span></code>, <code class="docutils literal notranslate"><span class="pre">top_p</span></code>, and <code class="docutils literal notranslate"><span class="pre">max_new_tokens</span></code> apply to the Talker.</p>
+</section>
+<section id="full-duplex">
+<h2>Full duplex<a class="headerlink" href="#full-duplex" title="Link to this heading">#</a></h2>
+<p>MiniCPM-o 4.5 serves live voice and video calls on <code class="docutils literal notranslate"><span class="pre">/v1/realtime</span></code> with its <code class="docutils literal notranslate"><span class="pre">session</span></code> variant:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span>--model-path<span class="w"> </span>openbmb/MiniCPM-o-4_5<span class="w"> </span>--variant<span class="w"> </span>session<span class="w"> </span>--enable-realtime<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">t_ms</span></code> is the frame’s time on the audio timeline, counted from the first audio sample. A frame is at most 512 KiB and 4096 × 4096 pixels. By default a session accepts up to 4 frames per unit (1 s of audio); a frame whose unit has already been processed is rejected.</p>
-<p>For more detail in each frame, ask for HD slicing before the first audio packet:</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"session.update"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"event_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vision"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"session"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"sglang"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"max_slice_nums"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">}}</span>
-<span class="p">}</span>
+<p>The server is ready when <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">--fail</span> <span class="pre">http://localhost:8000/v1/realtime/capabilities</span></code> returns JSON containing <code class="docutils literal notranslate"><span class="pre">&quot;native_full_duplex&quot;:true</span></code>. Then start the browser demo:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>playground/realtime/app.py<span class="w"> </span>--api-base<span class="w"> </span>http://127.0.0.1:8000<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span>
 </pre></div>
 </div>
-<p>A higher slice count lowers the number of frames accepted per unit. The reply to <code class="docutils literal notranslate"><span class="pre">session.update</span></code> reports the limit in <code class="docutils literal notranslate"><span class="pre">sglang.granted.input_image_format.max_frames_per_unit</span></code>.</p>
-</section>
-<section id="server-limits">
-<h3>Server limits<a class="headerlink" href="#server-limits" title="Link to this heading">#</a></h3>
-<p>These are set in <code class="docutils literal notranslate"><span class="pre">examples/full_duplex/minicpmo.yaml</span></code>:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Setting</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Meaning</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_sessions</span></code></p></td>
-<td><p>2</p></td>
-<td><p>Conversations served at the same time</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reference_audio</span></code></p></td>
-<td><p>checkpoint default</p></td>
-<td><p>Voice used when a session sends no reference</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">speech_state_bytes_per_session</span></code></p></td>
-<td><p>2 GiB</p></td>
-<td><p>Memory the speech stage may hold per conversation; a conversation that needs more is closed and the others keep running</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vision.max_frames_per_unit</span></code></p></td>
-<td><p>4</p></td>
-<td><p>Frames accepted per unit (1 s of audio)</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vision.max_slice_nums_limit</span></code></p></td>
-<td><p>9</p></td>
-<td><p>Highest slice count a session may request</p></td>
-</tr>
-</tbody>
-</table>
+<p>Once the terminal prints <code class="docutils literal notranslate"><span class="pre">Running</span> <span class="pre">on</span></code>, open <a class="reference external" href="http://localhost:8080">http://localhost:8080</a> and click <strong>Start talking</strong>; the camera can be turned on during the call. Open the page through <code class="docutils literal notranslate"><span class="pre">localhost</span></code>, or the browser will not grant microphone access. Settings, the protocol, and benchmarking are in the <a class="reference internal" href="../developer_reference/full_duplex_guide.html#native-full-duplex-minicpm-o"><span class="std std-ref">Full-Duplex Guide</span></a>.</p>
+<section id="realtime-venus-checkpoints">
+<h3>Realtime-Venus checkpoints<a class="headerlink" href="#realtime-venus-checkpoints" title="Link to this heading">#</a></h3>
+<p><a class="reference external" href="https://huggingface.co/inclusionAI/Realtime-Venus">Realtime-Venus</a> provides two MiniCPM-o 4.5 fine-tuned checkpoints: Realtime-Venus-Omni for audio-video calls and Realtime-Venus-Audio for audio-only conversations. Both keep the MiniCPM-o weight layout and serve with the commands on this page.</p>
+<p>Download them with the repository’s script, which keeps the shared <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> beside the model directories. <code class="docutils literal notranslate"><span class="pre">--model</span> <span class="pre">audio</span></code> downloads Realtime-Venus-Audio instead.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hf<span class="w"> </span>download<span class="w"> </span>inclusionAI/Realtime-Venus<span class="w"> </span>download_models.py<span class="w"> </span>--local-dir<span class="w"> </span>.
+python<span class="w"> </span>download_models.py<span class="w"> </span>--model<span class="w"> </span>omni<span class="w"> </span>--local-dir<span class="w"> </span>Realtime-Venus
+</pre></div>
 </div>
-<p>One conversation can hold 8192 tokens of history, which is the model’s limit. When a conversation fills it, the server sends a <code class="docutils literal notranslate"><span class="pre">context_exhausted</span></code> error and closes the session. Start a new session to continue.</p>
-<p>For repeatable output, start the server from <code class="docutils literal notranslate"><span class="pre">examples/full_duplex/minicpmo-parity.yaml</span></code>, which uses greedy sampling.</p>
+<p>Pass the model directory, not the repository id:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span>--model-path<span class="w"> </span>Realtime-Venus/Realtime-Venus-Omni<span class="w"> </span>--variant<span class="w"> </span>session<span class="w"> </span>--enable-realtime<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
 </section>
+</section>
+<section id="speculative-decoding">
+<h2>Speculative decoding<a class="headerlink" href="#speculative-decoding" title="Link to this heading">#</a></h2>
+<p>On one CUDA GPU, the Thinker serves with its multimodal <a class="reference external" href="https://huggingface.co/Qun1023/MiniCPM-o-4_5-thinker-DSpark-mm">DSpark draft</a> by default, at the revision <code class="docutils literal notranslate"><span class="pre">sglang_omni/speculative/draft_registry.py</span></code> pins, in the text and speech variants launched from <code class="docutils literal notranslate"><span class="pre">openbmb/MiniCPM-o-4_5</span></code>. The full-duplex session variant serves no draft. To serve without it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span>--model-path<span class="w"> </span>openbmb/MiniCPM-o-4_5<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--thinker.engine.disable_speculative_decoding<span class="w"> </span><span class="nb">true</span>
+</pre></div>
+</div>
+<p>On one H100, the draft raised speech throughput 1.26–1.46x at 1 to 32 concurrent requests on Seed-TTS English voice cloning, and text throughput 1.13–1.21x at 1 to 4 concurrent requests on MMSU.</p>
+<p>Add <code class="docutils literal notranslate"><span class="pre">&quot;return_spec_tokens_details&quot;:</span> <span class="pre">true</span></code> to a chat request to get the acceptance statistics in <code class="docutils literal notranslate"><span class="pre">sglext.spec_tokens_details</span></code>.</p>
+</section>
+<section id="talker-speculative-decoding">
+<h2>Talker speculative decoding<a class="headerlink" href="#talker-speculative-decoding" title="Link to this heading">#</a></h2>
+<p>Use a DSpark draft to propose several codec tokens per Talker step:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span>--model-path<span class="w"> </span>openbmb/MiniCPM-o-4_5<span class="w"> </span>--variant<span class="w"> </span>speech<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--talker.engine.speculative_algorithm<span class="w"> </span>DSPARK<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--talker.engine.speculative_draft_model_path<span class="w"> </span>Qun1023/MiniCPM-o-4_5-talker-DSpark
+</pre></div>
+</div>
+<p>Talker DSpark requires the PyTorch sampling backend and static verification. The verifier preserves the Talker’s codec mask, sliding repetition penalty, minimum output length, temperature, top-k and top-p. Drafts use a filtered proposal distribution, and rejection sampling corrects them against the target distribution. The block size comes from the draft checkpoint. Async decode is enabled by default; set <code class="docutils literal notranslate"><span class="pre">--talker.factory.enable_async_decode</span> <span class="pre">false</span></code> to run the Talker synchronously. Sampled verification does not support a request seed. This path supports non-streaming speech requests, not native full-duplex sessions.</p>
+</section>
+<section id="known-limitations">
+<h2>Known limitations<a class="headerlink" href="#known-limitations" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/v1/audio/speech</span></code> output is non-streaming.</p></li>
+<li><p>With a draft, requests with <code class="docutils literal notranslate"><span class="pre">frequency_penalty</span></code> or <code class="docutils literal notranslate"><span class="pre">presence_penalty</span></code> are rejected, and so are logprobs except under DFlash. With speculative decoding enabled, sampled requests can use <code class="docutils literal notranslate"><span class="pre">seed</span></code> and <code class="docutils literal notranslate"><span class="pre">min_p</span></code> only with DSpark at TP=1 with static verification; other drafts reject a sampled <code class="docutils literal notranslate"><span class="pre">min_p</span></code>. On CUDA, DSpark and DFlash support <code class="docutils literal notranslate"><span class="pre">repetition_penalty</span></code>. Single-token requests (<code class="docutils literal notranslate"><span class="pre">max_tokens=1</span></code>) are exempt.</p></li>
+<li><p>DSpark uses static verification by default; <code class="docutils literal notranslate"><span class="pre">SGLANG_RAGGED_VERIFY_MODE=compact</span></code> (with <code class="docutils literal notranslate"><span class="pre">--thinker.engine.speculative_dspark_sps_table_path</span></code>) also rejects <code class="docutils literal notranslate"><span class="pre">length_penalty</span></code> and <code class="docutils literal notranslate"><span class="pre">repetition_penalty</span></code>.</p></li>
+<li><p>The limits shared by all omni models are in <a class="reference internal" href="../basic_usage/omni.html#known-limitations"><span class="std std-ref">Known Limitations</span></a>.</p></li>
+</ul>
+</section>
+<section id="next-steps">
+<h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading">#</a></h2>
+<p>For more request examples, see <a class="reference internal" href="../basic_usage/omni.html"><span class="std std-doc">Omni Model Usage</span></a>. Its examples use <code class="docutils literal notranslate"><span class="pre">qwen3-omni</span></code> on port 8008; use port 8000 for MiniCPM-o. You can omit <code class="docutils literal notranslate"><span class="pre">model</span></code> in raw HTTP requests, while the OpenAI Python SDK requires the served model ID from <code class="docutils literal notranslate"><span class="pre">/v1/models</span></code>.</p>
 </section>
 </section>
 
@@ -865,20 +776,20 @@ python<span class="w"> </span>-m<span class="w"> </span>sglang_omni.cli<span cla
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="qwen3_omni.html"
+       href="companies/openbmb.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Qwen3-Omni</p>
+        <p class="prev-next-title">OpenBMB</p>
       </div>
     </a>
     <a class="right-next"
-       href="ming_omni.html"
+       href="companies/boson_ai.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Ming-Omni</p>
+        <p class="prev-next-title">Boson AI</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -900,15 +811,21 @@ python<span class="w"> </span>-m<span class="w"> </span>sglang_omni.cli<span cla
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chat-with-a-cloned-voice">Chat with a cloned voice</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#full-duplex-conversation">Full-duplex conversation</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#voice">Voice</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sampling">Sampling</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#camera-frames">Camera frames</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#server-limits">Server limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">Quick start</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installation-requirements">Installation requirements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#start-the-server-and-check-readiness">Start the server and check readiness</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#send-a-chat-request">Send a chat request</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#text-to-speech">Text to speech</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#full-duplex">Full duplex</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#realtime-venus-checkpoints">Realtime-Venus checkpoints</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#speculative-decoding">Speculative decoding</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#talker-speculative-decoding">Talker speculative decoding</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#known-limitations">Known limitations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next-steps">Next steps</a></li>
 </ul>
   </nav></div>
 
@@ -942,7 +859,7 @@ By SGLang-Omni Team
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Oct 07, 2026.
+  Last updated on Dec 03, 2026.
   <br/>
 </p>
   </div>
