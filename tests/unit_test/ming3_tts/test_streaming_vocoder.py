@@ -481,6 +481,13 @@ def test_gpu_generation_retains_full_latents_for_cpu_vocoder(
             lambda *args: torch.device("cuda", 0),
         )
         engine_patches.setattr(engine_module, "resolve_checkpoint", lambda path: path)
+        # This test simulates CUDA and XPU vocoders on any host; the engine
+        # itself always runs on the simulated CUDA device, never on an NPU.
+        engine_patches.setattr(
+            engine_module,
+            "current_platform",
+            SimpleNamespace(is_npu=lambda: False),
+        )
         engine_patches.setattr(
             engine_module, "load_checkpoint_config", lambda path: checkpoint_config
         )

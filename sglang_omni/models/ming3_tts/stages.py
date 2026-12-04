@@ -17,6 +17,7 @@ import onnxruntime
 import torch
 import xxhash
 from pydantic import JsonValue
+from sglang.srt.arg_groups.model_override_base import resolved_view
 from sglang.srt.managers.schedule_batch import Req
 from sglang.srt.model_loader.utils import set_default_torch_dtype
 from sglang.srt.models.registry import ModelRegistry
@@ -60,6 +61,8 @@ from sglang_omni.models.ming3_tts.sglang_model import (
 from sglang_omni.models.ming3_tts.vocoder import create_vocoder_executor
 from sglang_omni.modules.ming_audio.flow.aggregator import Aggregator
 from sglang_omni.modules.ming_audio.vae.modeling_audio_vae import AudioVAE
+from sglang_omni.platforms import current_platform
+from sglang_omni.platforms.npu import validate_npu_graph_environment
 from sglang_omni.proto.request import StagePayload
 from sglang_omni.scheduling.bootstrap import create_sglang_infrastructure
 from sglang_omni.scheduling.generation_batch_policy import (
@@ -345,9 +348,12 @@ def create_preprocessing_executor(
         prompt_aggregator = load_prompt_aggregator(
             checkpoint, configuration, resolved_device
         )
-        # note (rsi): each new reference length builds a cuDNN attention plan
-        # for tens of milliseconds; memory-efficient attention has no such cost.
-        torch.backends.cuda.enable_cudnn_sdp(False)
+        if current_platform.is_cuda():
+            # note (rsi): each new reference length builds a cuDNN attention plan
+            # for tens of milliseconds; memory-efficient attention has no such cost.
+            torch.backends.cuda.enable_cudnn_sdp(False)
+        else:
+            pass
     else:
         resolved_device = None
         prompt_vae = None
@@ -591,6 +597,17 @@ def create_tts_engine_executor(
         audio_patch_token_id = speech_config.audio_patch_token_id
         audio_end_token_id = speech_config.audio_end_token_id
     overrides = copy.deepcopy(server_args_overrides or {})
+    if current_platform.is_npu():
+        if overrides.get("enable_torch_compile") is True:
+            logger.warning(
+                "Ming 3 TTS: torch.compile is disabled on NPU because the "
+                "inductor backend cannot compile this backbone's graphs"
+            )
+        else:
+            pass
+        overrides["enable_torch_compile"] = False
+    else:
+        pass
     overrides.update(
         tp_size=tp_size,
         trust_remote_code=False,
@@ -641,6 +658,18 @@ def create_tts_engine_executor(
         server_args = build_sglang_server_args(
             checkpoint, context_length=max_seq_len, **overrides
         )
+    else:
+        pass
+    if current_platform.is_npu():
+        graph_config = resolved_view(server_args).cuda_graph_config
+        if (
+            enable_acoustic_graph
+            or graph_config.decode.backend != CudaGraphBackend.DISABLED
+            or graph_config.prefill.backend != CudaGraphBackend.DISABLED
+        ):
+            validate_npu_graph_environment("Ming 3 TTS")
+        else:
+            pass
     else:
         pass
     worker, tree_cache, request_pool, token_pool, model_config = (

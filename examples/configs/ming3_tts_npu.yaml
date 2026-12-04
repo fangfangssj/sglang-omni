@@ -1,0 +1,17 @@
+config_cls: Ming3TTSPipelineConfig
+model_path: inclusionAI/Ming-3.0-tts-tiny
+name: ming3-tts-npu
+# Ascend NPU variant of the Ming-3.0 TTS pipeline, for both the tiny MoE
+# checkpoint and the dense 0.5B checkpoint; select one with --model-path.
+# Stage topology lives in Ming3TTSPipelineConfig; this file pins the backends
+# and memory budget the NPU path was validated with. SGLang also selects the
+# Ascend attention and PyTorch sampling backends by default, and the pipeline
+# exports PER_STREAM_QUEUE=1 before the engine starts.
+stages:
+  tts_engine:
+    engine:
+      attention_backend: ascend
+      sampling_backend: pytorch
+      enable_torch_compile: false
+      mem_fraction_static: 0.75
+      cuda_graph_max_bs: 32

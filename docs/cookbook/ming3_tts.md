@@ -20,6 +20,22 @@ sgl-omni serve --model-path inclusionAI/Ming-3.0-tts-tiny
 sgl-omni serve --model-path inclusionAI/Ming-3.0-tts-0.5B
 ```
 
+## Ascend NPU
+
+On one Ascend NPU, install the stack from [Ascend NPU installation](../other_platforms/installation_npu.md), then start either checkpoint with the same command. SGLang selects the Ascend attention and PyTorch sampling backends, so the backbone and the acoustic flow head run on the device and the decode graph is captured. Tiny's preprocessing stays on CPU, where the CAM++ speaker encoder already runs; 0.5B encodes its reference prompts on the NPU.
+
+The pipeline defaults `PER_STREAM_QUEUE` to `1` for the engine process when the environment does not already set it, because torch_npu caches its Host queue settings at process start. An explicit environment value wins. Startup rejects a decode, prefill, or acoustic graph when `PER_STREAM_QUEUE` is not `1`, `TASK_QUEUE_ENABLE` is set to anything but unset or `1`, or launch blocking is on. To serve without graphs, pass `--tts_engine.engine.disable_cuda_graph true`.
+
+`torch.compile` stays off on NPU: the torch_npu inductor backend cannot compile this backbone's graphs, so the decode graph carries the launches instead. The fused Triton flow head and the CUDA vocoder graphs also stay off, which leaves the module flow head and eager AudioVAE decode on NPU. On 0.5B the default full prefill graph falls back to the breakable prefill graph, because the Ascend attention backend cannot capture a full one.
+
+The tuned recipe is `examples/configs/ming3_tts_npu.yaml`. It pins the Ascend attention and PyTorch sampling backends, keeps `torch.compile` off, and leaves the decode graph enabled. The same file serves both checkpoints; select one with `--model-path`.
+
+```bash
+sgl-omni serve --config examples/configs/ming3_tts_npu.yaml --port 8000
+```
+
+Add `--model-path <repo id or snapshot directory>` to pick tiny or 0.5B, whether or not the weights are already on disk.
+
 The speech endpoint is `POST /v1/audio/speech`. With `stream=false`, the response is one complete waveform. With `stream=true` and `response_format="pcm"`, CUDA vocoders return incremental PCM for both Tiny and 0.5B; CPU vocoders retain complete-waveform decoding. The default decoder group is eight latents. Buffering and lookahead delay the first non-empty chunk until latent 17; shorter utterances flush when synthesis finishes. This is a decoder grouping rule, not an elapsed-time first-packet guarantee. The requests below are the same for both servers. Set `model` to the checkpoint id used at startup. The examples use `inclusionAI/Ming-3.0-tts-tiny`.
 
 ## Zero-shot speech

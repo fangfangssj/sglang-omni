@@ -4,8 +4,10 @@
 import base64
 import inspect
 import json
+import logging
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import MagicMock
 
 import numpy as np
 import pytest
@@ -14,6 +16,7 @@ from sglang.srt.arg_groups.model_override_base import resolved_view
 from sglang.srt.server_args import ServerArgs
 from torch import nn
 
+from sglang_omni.config.manager import ConfigManager
 from sglang_omni.models.ming3_tts import stages
 from sglang_omni.models.ming3_tts.config import Ming3TTSPipelineConfig
 from sglang_omni.models.ming3_tts.sglang_model import Ming3TTSConfig
@@ -204,6 +207,9 @@ def test_engine_factory_picks_the_prefill_backend_the_attention_backend_can_capt
 ) -> None:
     """A prefill attention backend that cannot capture full keeps the breakable ladder."""
     checkpoint = write_mini_llama_checkpoint(tmp_path)
+    # This test simulates the CUDA eager factory path. Keep the NPU-only
+    # startup validation out of it so the suite behaves the same on any host.
+    monkeypatch.setattr(stages.current_platform, "is_npu", lambda: False)
     monkeypatch.setattr(stages, "resolve_checkpoint", lambda path: path)
     monkeypatch.setattr(
         stages,
@@ -363,3 +369,133 @@ def test_legacy_explicit_stage_factories_accept_previous_arguments() -> None:
     )
     inspect.signature(stages.create_vocoder_executor).bind(model_path="checkpoint")
     assert stages.create_vocoder_executor is create_vocoder_executor
+
+
+@pytest.mark.parametrize(
+    ("is_npu", "configured_env_defaults", "expected_env_defaults"),
+    [
+        (True, {}, {"PER_STREAM_QUEUE": "1"}),
+        (False, {}, {}),
+        (True, {"PER_STREAM_QUEUE": "0"}, {"PER_STREAM_QUEUE": "0"}),
+    ],
+)
+def test_per_stream_queue_env_default_is_npu_only(
+    monkeypatch: pytest.MonkeyPatch,
+    is_npu: bool,
+    configured_env_defaults: dict[str, str],
+    expected_env_defaults: dict[str, str],
+) -> None:
+    """torch_npu caches the Host queue mode at process start, so default it on NPU."""
+    from sglang_omni.models.ming3_tts import config as config_module
+
+    monkeypatch.setattr(
+        config_module, "try_resolve_ming3_dense_tts", lambda *args, **kwargs: None
+    )
+    monkeypatch.setattr(config_module.current_platform, "is_npu", lambda: is_npu)
+    config = Ming3TTSPipelineConfig(
+        model_path="test", env_defaults=configured_env_defaults
+    )
+    assert config.resolved_env_defaults() == expected_env_defaults
+    assert config.env_defaults == configured_env_defaults
+    stage_env = config.resolved_stage_env_defaults("tts_engine")
+    assert stage_env.get("PER_STREAM_QUEUE") == expected_env_defaults.get(
+        "PER_STREAM_QUEUE"
+    )
+
+
+@pytest.mark.parametrize(
+    ("acoustic_graph_enabled", "decode_graph_enabled", "prefill_graph_enabled"),
+    [
+        (True, False, False),
+        (False, True, False),
+        (False, False, True),
+        (False, False, False),
+    ],
+)
+def test_tts_engine_npu_turns_compile_off_and_checks_graph_environment(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+    acoustic_graph_enabled: bool,
+    decode_graph_enabled: bool,
+    prefill_graph_enabled: bool,
+) -> None:
+    """Compile aborts NPU graph capture, and graph replay needs the queue mode."""
+    checkpoint = write_mini_llama_checkpoint(tmp_path)
+    monkeypatch.setattr(stages, "resolve_checkpoint", lambda path: path)
+    monkeypatch.setattr(
+        stages,
+        "load_checkpoint_config",
+        lambda path: {
+            "model_type": "dense",
+            "audio_tokenizer_config": {"enc_kwargs": {"latent_dim": LATENT_DIM}},
+        },
+    )
+    validator = MagicMock()
+    monkeypatch.setattr(stages, "validate_npu_graph_environment", validator)
+    monkeypatch.setattr(stages.current_platform, "is_npu", lambda: True)
+
+    def graph_backend(enabled: bool) -> CudaGraphBackend:
+        return CudaGraphBackend.FULL if enabled else CudaGraphBackend.DISABLED
+
+    monkeypatch.setattr(
+        stages,
+        "resolved_view",
+        lambda server_args: SimpleNamespace(
+            cuda_graph_config=SimpleNamespace(
+                decode=SimpleNamespace(backend=graph_backend(decode_graph_enabled)),
+                prefill=SimpleNamespace(backend=graph_backend(prefill_graph_enabled)),
+            )
+        ),
+    )
+    captured: dict[str, object] = {}
+
+    def build_server_args(checkpoint: str, **arguments: object) -> object:
+        captured.update(arguments)
+        return SimpleNamespace()
+
+    monkeypatch.setattr(stages, "build_sglang_server_args", build_server_args)
+
+    class StopBeforeInfrastructure(Exception):
+        pass
+
+    def create_infrastructure(
+        server_args: object,
+        gpu_id: int,
+        *,
+        tp_rank: int = 0,
+        nccl_port: int | None = None,
+        total_gpu_memory_fraction: float | None = None,
+    ) -> None:
+        raise StopBeforeInfrastructure
+
+    monkeypatch.setattr(stages, "create_sglang_infrastructure", create_infrastructure)
+
+    with caplog.at_level(logging.WARNING), pytest.raises(StopBeforeInfrastructure):
+        stages.create_tts_engine_executor(
+            checkpoint,
+            max_seq_len=4096,
+            enable_acoustic_graph=acoustic_graph_enabled,
+            device="cpu",
+            server_args_overrides={"enable_torch_compile": True},
+        )
+
+    assert captured["enable_torch_compile"] is False
+    assert "torch.compile" in caplog.text
+    if acoustic_graph_enabled or decode_graph_enabled or prefill_graph_enabled:
+        validator.assert_called_once_with("Ming 3 TTS")
+    else:
+        validator.assert_not_called()
+
+
+def test_npu_example_config_pins_npu_backends() -> None:
+    config_path = Path(__file__).parents[3] / "examples/configs/ming3_tts_npu.yaml"
+    config = ConfigManager.from_file(str(config_path)).config
+    engine = config.stage_named("tts_engine").engine
+
+    assert engine.attention_backend == "ascend"
+    assert engine.sampling_backend == "pytorch"
+    assert engine.enable_torch_compile is False
+    assert engine.disable_cuda_graph is False
+    assert engine.mem_fraction_static == 0.75
+    assert engine.cuda_graph_max_bs == 32
