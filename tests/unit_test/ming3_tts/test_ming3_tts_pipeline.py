@@ -499,3 +499,69 @@ def test_npu_example_config_pins_npu_backends() -> None:
     assert engine.disable_cuda_graph is False
     assert engine.mem_fraction_static == 0.75
     assert engine.cuda_graph_max_bs == 32
+
+
+def test_tts_engine_npu_disables_dense_prefill_graphs(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """A batched NPU prefill replay misses its staged rows, so prefill stays eager."""
+    checkpoint = write_mini_llama_checkpoint(tmp_path)
+    monkeypatch.setattr(stages, "resolve_checkpoint", lambda path: path)
+    monkeypatch.setattr(
+        stages,
+        "load_checkpoint_config",
+        lambda path: {
+            "model_type": "dense",
+            "audio_tokenizer_config": {"enc_kwargs": {"latent_dim": LATENT_DIM}},
+        },
+    )
+    monkeypatch.setattr(stages.current_platform, "is_npu", lambda: True)
+    monkeypatch.setattr(stages, "validate_npu_graph_environment", MagicMock())
+    monkeypatch.setattr(
+        stages,
+        "resolved_view",
+        lambda server_args: SimpleNamespace(
+            cuda_graph_config=SimpleNamespace(
+                decode=SimpleNamespace(backend=CudaGraphBackend.DISABLED),
+                prefill=SimpleNamespace(backend=CudaGraphBackend.DISABLED),
+            )
+        ),
+    )
+    captured: dict[str, object] = {}
+
+    def build_server_args(checkpoint: str, **arguments: object) -> object:
+        captured.update(arguments)
+        return SimpleNamespace()
+
+    monkeypatch.setattr(stages, "build_sglang_server_args", build_server_args)
+
+    class StopBeforeInfrastructure(Exception):
+        pass
+
+    def create_infrastructure(
+        server_args: object,
+        gpu_id: int,
+        *,
+        tp_rank: int = 0,
+        nccl_port: int | None = None,
+        total_gpu_memory_fraction: float | None = None,
+    ) -> None:
+        raise StopBeforeInfrastructure
+
+    monkeypatch.setattr(stages, "create_sglang_infrastructure", create_infrastructure)
+
+    with caplog.at_level(logging.WARNING), pytest.raises(StopBeforeInfrastructure):
+        stages.create_tts_engine_executor(
+            checkpoint,
+            max_seq_len=4096,
+            enable_acoustic_graph=False,
+            prefill_graph_token_counts=[64, 128],
+            device="cpu",
+        )
+
+    assert "cuda_graph_bs_prefill" not in captured
+    assert "cuda_graph_backend_prefill" not in captured
+    assert "cuda_graph_config" not in captured
+    assert "prefill graphs are disabled on NPU" in caplog.text

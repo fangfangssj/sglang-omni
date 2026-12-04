@@ -26,7 +26,7 @@ On one Ascend NPU, install the stack from [Ascend NPU installation](../other_pla
 
 The pipeline defaults `PER_STREAM_QUEUE` to `1` for the engine process when the environment does not already set it, because torch_npu caches its Host queue settings at process start. An explicit environment value wins. Startup rejects a decode, prefill, or acoustic graph when `PER_STREAM_QUEUE` is not `1`, `TASK_QUEUE_ENABLE` is set to anything but unset or `1`, or launch blocking is on. To serve without graphs, pass `--tts_engine.engine.disable_cuda_graph true`.
 
-`torch.compile` stays off on NPU: the torch_npu inductor backend cannot compile this backbone's graphs, so the decode graph carries the launches instead. The fused Triton flow head and the CUDA vocoder graphs also stay off, which leaves the module flow head and eager AudioVAE decode on NPU. On 0.5B the default full prefill graph falls back to the breakable prefill graph, because the Ascend attention backend cannot capture a full one.
+`torch.compile` stays off on NPU: the torch_npu inductor backend cannot compile this backbone's graphs, so the decode graph carries the launches instead. The fused Triton flow head and the CUDA vocoder graphs also stay off, which leaves the module flow head and eager AudioVAE decode on NPU. On 0.5B, prefill graphs are disabled on NPU and prefill runs eagerly, because a batched prefill replay does not observe the staged embedding rows; the decode and acoustic graphs stay on.
 
 The tuned recipe is `examples/configs/ming3_tts_npu.yaml`. It pins the Ascend attention and PyTorch sampling backends, keeps `torch.compile` off, and leaves the decode graph enabled. The same file serves both checkpoints; select one with `--model-path`.
 

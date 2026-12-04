@@ -622,6 +622,17 @@ def create_tts_engine_executor(
         # The checkpoint is bfloat16. SGLang otherwise downcasts a missing
         # dtype to float16, and this backbone overflows to NaN.
         overrides["dtype"] = "bfloat16"
+        if current_platform.is_npu() and prefill_graph_token_counts:
+            # note (rsi): a batched prefill graph on NPU replays before its
+            # staged embedding rows are visible, so the stop head sees the
+            # wrong hidden states and generation runs to the length cap.
+            logger.warning(
+                "Ming 3 TTS: prefill graphs are disabled on NPU because a "
+                "batched replay does not observe the staged embedding rows"
+            )
+            prefill_graph_token_counts = []
+        else:
+            pass
         # note (rsi): prefill embeds through staged input rows, so it replays
         # one full CUDA graph per token bucket like the decode step.
         disables_prefill = overrides.get("disable_cuda_graph") or overrides.get(
